@@ -1,0 +1,811 @@
+<!DOCTYPE html>
+
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Supply Chain Efficiency Calculator - NexGen Consulting</title>
+<style>
+* {
+margin: 0;
+padding: 0;
+box-sizing: border-box;
+}
+
+```
+body {
+font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+background: linear-gradient(135deg, #f8fafc 0%, #e0f2fe 100%);
+min-height: 100vh;
+padding: 20px;
+}
+
+.container {
+max-width: 1200px;
+margin: 0 auto;
+}
+
+.header {
+background: white;
+border-radius: 16px;
+box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+padding: 32px;
+margin-bottom: 32px;
+}
+
+.header-top {
+display: flex;
+align-items: center;
+justify-content: space-between;
+margin-bottom: 16px;
+flex-wrap: wrap;
+gap: 16px;
+}
+
+.header-content {
+display: flex;
+align-items: center;
+gap: 16px;
+}
+
+.logo {
+width: 56px;
+height: 56px;
+background: linear-gradient(135deg, #2563eb 0%, #4f46e5 100%);
+border-radius: 12px;
+display: flex;
+align-items: center;
+justify-content: center;
+color: white;
+font-size: 28px;
+font-weight: bold;
+}
+
+.header-text h1 {
+font-size: 28px;
+color: #1e293b;
+margin-bottom: 4px;
+}
+
+.header-text p {
+color: #64748b;
+font-size: 14px;
+}
+
+.reset-btn {
+padding: 10px 20px;
+background: #f1f5f9;
+border: none;
+border-radius: 8px;
+cursor: pointer;
+font-size: 14px;
+font-weight: 500;
+color: #475569;
+display: none;
+}
+
+.reset-btn:hover {
+background: #e2e8f0;
+}
+
+.description {
+color: #64748b;
+line-height: 1.6;
+}
+
+.card {
+background: white;
+border-radius: 16px;
+box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+padding: 32px;
+margin-bottom: 32px;
+}
+
+.card h2 {
+font-size: 24px;
+color: #1e293b;
+margin-bottom: 24px;
+}
+
+.grid {
+display: grid;
+grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+gap: 24px;
+}
+
+.section-title {
+font-size: 18px;
+font-weight: 600;
+color: #334155;
+margin-bottom: 16px;
+display: flex;
+align-items: center;
+gap: 8px;
+}
+
+.input-group {
+margin-bottom: 20px;
+}
+
+.input-group label {
+display: block;
+font-size: 14px;
+font-weight: 500;
+color: #334155;
+margin-bottom: 8px;
+}
+
+.input-group input {
+width: 100%;
+padding: 12px 16px;
+border: 1px solid #cbd5e1;
+border-radius: 8px;
+font-size: 14px;
+transition: all 0.3s;
+}
+
+.input-group input:focus {
+outline: none;
+border-color: #3b82f6;
+box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.1);
+}
+
+.calculate-btn {
+width: 100%;
+padding: 16px;
+background: linear-gradient(135deg, #2563eb 0%, #4f46e5 100%);
+color: white;
+border: none;
+border-radius: 8px;
+font-size: 18px;
+font-weight: 600;
+cursor: pointer;
+margin-top: 32px;
+transition: transform 0.2s;
+}
+
+.calculate-btn:hover {
+transform: translateY(-2px);
+}
+
+.grade-card {
+border-radius: 16px;
+padding: 32px;
+border: 2px solid;
+display: flex;
+justify-content: space-between;
+align-items: center;
+flex-wrap: wrap;
+gap: 24px;
+}
+
+.grade-card.grade-a {
+background: #f0fdf4;
+border-color: #86efac;
+}
+
+.grade-card.grade-b {
+background: #eff6ff;
+border-color: #93c5fd;
+}
+
+.grade-card.grade-c {
+background: #fef9c3;
+border-color: #fde047;
+}
+
+.grade-card.grade-d {
+background: #fef2f2;
+border-color: #fca5a5;
+}
+
+.grade-display {
+text-align: center;
+}
+
+.grade-letter {
+font-size: 64px;
+font-weight: bold;
+line-height: 1;
+margin-bottom: 8px;
+}
+
+.grade-a .grade-letter { color: #16a34a; }
+.grade-b .grade-letter { color: #2563eb; }
+.grade-c .grade-letter { color: #ca8a04; }
+.grade-d .grade-letter { color: #dc2626; }
+
+.grade-score {
+font-size: 32px;
+font-weight: 600;
+}
+
+.grade-a .grade-score { color: #16a34a; }
+.grade-b .grade-score { color: #2563eb; }
+.grade-c .grade-score { color: #ca8a04; }
+.grade-d .grade-score { color: #dc2626; }
+
+.metrics-grid {
+display: grid;
+grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+gap: 24px;
+}
+
+.metric-card {
+background: white;
+border-radius: 12px;
+padding: 24px;
+box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+.metric-header {
+display: flex;
+align-items: center;
+gap: 12px;
+margin-bottom: 12px;
+color: #64748b;
+font-size: 14px;
+font-weight: 600;
+}
+
+.metric-value {
+font-size: 28px;
+font-weight: bold;
+color: #1e293b;
+}
+
+.metric-subtitle {
+font-size: 12px;
+color: #94a3b8;
+margin-top: 4px;
+}
+
+.annual-card {
+background: linear-gradient(135deg, #16a34a 0%, #059669 100%);
+color: white;
+border-radius: 16px;
+padding: 32px;
+display: flex;
+justify-content: space-between;
+align-items: center;
+flex-wrap: wrap;
+gap: 24px;
+}
+
+.annual-text h3 {
+font-size: 24px;
+margin-bottom: 8px;
+}
+
+.annual-text p {
+color: rgba(255, 255, 255, 0.9);
+}
+
+.annual-value {
+text-align: right;
+}
+
+.annual-amount {
+font-size: 48px;
+font-weight: bold;
+}
+
+.annual-period {
+color: rgba(255, 255, 255, 0.9);
+margin-top: 8px;
+}
+
+.recommendation {
+border-left: 4px solid #3b82f6;
+background: #eff6ff;
+padding: 24px;
+border-radius: 0 12px 12px 0;
+margin-bottom: 16px;
+}
+
+.rec-header {
+display: flex;
+justify-content: space-between;
+align-items: start;
+margin-bottom: 12px;
+flex-wrap: wrap;
+gap: 12px;
+}
+
+.rec-title {
+font-size: 18px;
+font-weight: 600;
+color: #1e293b;
+}
+
+.impact-badge {
+padding: 4px 12px;
+border-radius: 12px;
+font-size: 12px;
+font-weight: 600;
+}
+
+.impact-high {
+background: #fee2e2;
+color: #991b1b;
+}
+
+.impact-medium {
+background: #fef3c7;
+color: #92400e;
+}
+
+.impact-low {
+background: #d1fae5;
+color: #065f46;
+}
+
+.rec-description {
+color: #334155;
+margin-bottom: 12px;
+line-height: 1.6;
+}
+
+.rec-savings {
+color: #16a34a;
+font-weight: 600;
+}
+
+.cta-card {
+background: linear-gradient(135deg, #2563eb 0%, #4f46e5 100%);
+color: white;
+border-radius: 16px;
+padding: 48px 32px;
+text-align: center;
+}
+
+.cta-card h3 {
+font-size: 28px;
+margin-bottom: 16px;
+}
+
+.cta-card p {
+color: rgba(255, 255, 255, 0.9);
+max-width: 800px;
+margin: 0 auto 32px;
+line-height: 1.6;
+}
+
+.cta-buttons {
+display: flex;
+justify-content: center;
+gap: 16px;
+flex-wrap: wrap;
+}
+
+.cta-btn {
+padding: 14px 32px;
+border: none;
+border-radius: 8px;
+font-size: 16px;
+font-weight: 600;
+cursor: pointer;
+transition: all 0.3s;
+}
+
+.cta-primary {
+background: white;
+color: #2563eb;
+}
+
+.cta-primary:hover {
+background: #f1f5f9;
+}
+
+.cta-secondary {
+background: rgba(255, 255, 255, 0.2);
+color: white;
+}
+
+.cta-secondary:hover {
+background: rgba(255, 255, 255, 0.3);
+}
+
+.hidden {
+display: none !important;
+}
+
+.excellent-message {
+background: #f0fdf4;
+border-left: 4px solid #16a34a;
+padding: 24px;
+border-radius: 0 12px 12px 0;
+color: #166534;
+font-weight: 600;
+}
+
+@media (max-width: 768px) {
+.header-text h1 {
+font-size: 20px;
+}
+
+.grade-letter {
+font-size: 48px;
+}
+
+.annual-amount {
+font-size: 36px;
+}
+}
+</style>
+```
+
+</head>
+<body>
+<div class="container">
+<!-- Header -->
+<div class="header">
+<div class="header-top">
+<div class="header-content">
+<div class="logo">📦</div>
+<div class="header-text">
+<h1>Supply Chain Efficiency Calculator</h1>
+<p>Powered by NexGen Consulting</p>
+</div>
+</div>
+<button class="reset-btn" id="resetBtn" onclick="resetCalculator()">🔄 Reset</button>
+</div>
+<p class="description">
+Analyze your supply chain performance and discover opportunities for optimization.
+Get actionable insights and potential savings calculations.
+</p>
+</div>
+
+```
+<!-- Input Form -->
+<div class="card" id="inputForm">
+<h2>Enter Your Supply Chain Data</h2>
+
+<div class="grid">
+<!-- Operations Metrics -->
+<div>
+<div class="section-title">🚚 Operations Metrics</div>
+
+<div class="input-group">
+<label>Monthly Orders</label>
+<input type="number" id="monthlyOrders" placeholder="e.g., 10000">
+</div>
+
+<div class="input-group">
+<label>Average Order Value (₹)</label>
+<input type="number" id="avgOrderValue" placeholder="e.g., 2500">
+</div>
+
+<div class="input-group">
+<label>Number of Warehouses</label>
+<input type="number" id="warehouseCount" placeholder="e.g., 5">
+</div>
+
+<div class="input-group">
+<label>Average Delivery Time (days)</label>
+<input type="number" step="0.1" id="avgDeliveryTime" placeholder="e.g., 3.5">
+</div>
+
+<div class="input-group">
+<label>On-Time Delivery Rate (%)</label>
+<input type="number" step="0.1" id="onTimeDeliveryRate" placeholder="e.g., 92.5">
+</div>
+</div>
+
+<!-- Financial & Inventory Metrics -->
+<div>
+<div class="section-title">💰 Financial & Inventory Metrics</div>
+
+<div class="input-group">
+<label>Inventory Turnover (times/year)</label>
+<input type="number" step="0.1" id="inventoryTurnover" placeholder="e.g., 6">
+</div>
+
+<div class="input-group">
+<label>Monthly Transport Cost (₹)</label>
+<input type="number" id="transportCost" placeholder="e.g., 1500000">
+</div>
+
+<div class="input-group">
+<label>Monthly Warehouse Cost (₹)</label>
+<input type="number" id="warehouseCost" placeholder="e.g., 800000">
+</div>
+
+<div class="input-group">
+<label>Return Rate (%)</label>
+<input type="number" step="0.1" id="returnRate" placeholder="e.g., 8">
+</div>
+
+<div class="input-group">
+<label>Stockout Frequency (times/month)</label>
+<input type="number" id="stockoutFrequency" placeholder="e.g., 12">
+</div>
+</div>
+</div>
+
+<button class="calculate-btn" onclick="calculateEfficiency()">
+📈 Calculate Supply Chain Efficiency
+</button>
+</div>
+
+<!-- Results Section -->
+<div id="resultsSection" class="hidden">
+<!-- Grade Card -->
+<div class="card">
+<div id="gradeCard" class="grade-card">
+<div>
+<h2 style="margin-bottom: 8px;">Supply Chain Efficiency Score</h2>
+<p style="color: #64748b;">Your overall performance assessment</p>
+</div>
+<div class="grade-display">
+<div class="grade-letter" id="gradeLetter"></div>
+<div class="grade-score" id="gradeScore"></div>
+</div>
+</div>
+</div>
+
+<!-- Key Metrics -->
+<div class="metrics-grid" id="metricsGrid"></div>
+
+<!-- Annual Projection -->
+<div class="card">
+<div class="annual-card">
+<div class="annual-text">
+<h3>Annualized Optimization Potential</h3>
+<p>Projected annual gains from recommended improvements</p>
+</div>
+<div class="annual-value">
+<div class="annual-amount" id="annualAmount"></div>
+<div class="annual-period">per year</div>
+</div>
+</div>
+</div>
+
+<!-- Recommendations -->
+<div class="card">
+<h2>⚠️ Actionable Recommendations</h2>
+<div id="recommendationsContainer"></div>
+</div>
+
+<!-- CTA -->
+<div class="card">
+<div class="cta-card">
+<h3>Ready to Optimize Your Supply Chain?</h3>
+<p>
+NexGen Consulting specializes in supply chain optimization for logistics, retail, and e-commerce businesses.
+Let our experts help you implement these improvements and unlock your full potential.
+</p>
+<div class="cta-buttons">
+<button class="cta-btn cta-primary">Schedule a Consultation</button>
+<button class="cta-btn cta-secondary">📥 Download Report</button>
+</div>
+</div>
+</div>
+</div>
+</div>
+
+<script>
+function formatCurrency(value) {
+return new Intl.NumberFormat('en-IN', {
+style: 'currency',
+currency: 'INR',
+maximumFractionDigits: 0
+}).format(value);
+}
+
+function calculateEfficiency() {
+// Get input values
+const monthlyOrders = parseFloat(document.getElementById('monthlyOrders').value) || 0;
+const avgOrderValue = parseFloat(document.getElementById('avgOrderValue').value) || 0;
+const warehouseCount = parseFloat(document.getElementById('warehouseCount').value) || 1;
+const avgDeliveryTime = parseFloat(document.getElementById('avgDeliveryTime').value) || 0;
+const onTimeDeliveryRate = parseFloat(document.getElementById('onTimeDeliveryRate').value) || 0;
+const inventoryTurnover = parseFloat(document.getElementById('inventoryTurnover').value) || 0;
+const transportCost = parseFloat(document.getElementById('transportCost').value) || 0;
+const warehouseCost = parseFloat(document.getElementById('warehouseCost').value) || 0;
+const returnRate = parseFloat(document.getElementById('returnRate').value) || 0;
+const stockoutFrequency = parseFloat(document.getElementById('stockoutFrequency').value) || 0;
+
+// Calculate metrics
+const monthlyRevenue = monthlyOrders * avgOrderValue;
+const totalLogisticsCost = transportCost + warehouseCost;
+const logisticsCostPercentage = (totalLogisticsCost / monthlyRevenue) * 100;
+
+// Calculate efficiency score
+let efficiencyScore = 100;
+
+if (onTimeDeliveryRate < 95) efficiencyScore -= (95 - onTimeDeliveryRate) * 0.5;
+if (avgDeliveryTime > 3) efficiencyScore -= (avgDeliveryTime - 3) * 2;
+if (returnRate > 5) efficiencyScore -= (returnRate - 5) * 1.5;
+if (inventoryTurnover < 6) efficiencyScore -= (6 - inventoryTurnover) * 2;
+if (stockoutFrequency > 5) efficiencyScore -= stockoutFrequency * 1.5;
+if (logisticsCostPercentage > 10) efficiencyScore -= (logisticsCostPercentage - 10) * 2;
+
+efficiencyScore = Math.max(0, Math.min(100, efficiencyScore));
+
+// Calculate potential improvements
+const targetOnTimeRate = 98;
+const targetDeliveryTime = 2;
+const targetReturnRate = 3;
+const targetTurnover = 8;
+const targetLogisticsCost = 8;
+
+const ordersFulfilledOnTime = (monthlyOrders * onTimeDeliveryRate) / 100;
+const potentialAdditionalOrders = monthlyOrders * ((targetOnTimeRate - onTimeDeliveryRate) / 100);
+const potentialRevenueLift = potentialAdditionalOrders * avgOrderValue;
+
+const costSavingsFromEfficiency = monthlyRevenue * ((logisticsCostPercentage - targetLogisticsCost) / 100);
+const returnCostSavings = monthlyRevenue * ((returnRate - targetReturnRate) / 100) * 0.3;
+
+const totalPotentialSavings = Math.max(0, costSavingsFromEfficiency + returnCostSavings);
+const totalPotentialGains = potentialRevenueLift + totalPotentialSavings;
+
+// Determine grade
+let grade, gradeClass;
+if (efficiencyScore >= 85) {
+grade = 'A';
+gradeClass = 'grade-a';
+} else if (efficiencyScore >= 70) {
+grade = 'B';
+gradeClass = 'grade-b';
+} else if (efficiencyScore >= 55) {
+grade = 'C';
+gradeClass = 'grade-c';
+} else {
+grade = 'D';
+gradeClass = 'grade-d';
+}
+
+// Generate recommendations
+const recommendations = [];
+
+if (onTimeDeliveryRate < 95) {
+recommendations.push({
+title: "Improve On-Time Delivery",
+description: `Current rate: ${onTimeDeliveryRate}%. Target: 98%. Optimize route planning and implement real-time tracking.`,
+impact: "High",
+savings: potentialRevenueLift
+});
+}
+
+if (avgDeliveryTime > 3) {
+recommendations.push({
+title: "Reduce Delivery Time",
+description: `Current: ${avgDeliveryTime} days. Target: 2 days. Consider hub expansion or last-mile optimization.`,
+impact: "High",
+savings: 0
+});
+}
+
+if (returnRate > 5) {
+recommendations.push({
+title: "Minimize Return Rate",
+description: `Current: ${returnRate}%. Target: 3%. Improve quality control and product descriptions.`,
+impact: "Medium",
+savings: returnCostSavings
+});
+}
+
+if (inventoryTurnover < 6) {
+recommendations.push({
+title: "Increase Inventory Turnover",
+description: `Current: ${inventoryTurnover}x/year. Target: 8x. Implement demand forecasting and JIT inventory.`,
+impact: "Medium",
+savings: 0
+});
+}
+
+if (logisticsCostPercentage > 10) {
+recommendations.push({
+title: "Optimize Logistics Costs",
+description: `Current: ${logisticsCostPercentage.toFixed(1)}%. Target: 8%. Consolidate shipments and negotiate carrier rates.`,
+impact: "High",
+savings: costSavingsFromEfficiency
+});
+}
+
+if (stockoutFrequency > 5) {
+recommendations.push({
+title: "Reduce Stockout Frequency",
+description: `Current: ${stockoutFrequency} times/month. Target: <3. Implement better inventory management systems.`,
+impact: "High",
+savings: 0
+});
+}
+
+// Display results
+displayResults({
+grade,
+gradeClass,
+efficiencyScore: efficiencyScore.toFixed(1),
+monthlyRevenue,
+totalLogisticsCost,
+logisticsCostPercentage: logisticsCostPercentage.toFixed(1),
+ordersFulfilledOnTime: ordersFulfilledOnTime.toFixed(0),
+potentialMonthlyGains: totalPotentialGains.toFixed(0),
+annualizedGains: (totalPotentialGains * 12).toFixed(0),
+recommendations
+});
+}
+
+function displayResults(results) {
+// Hide input form, show results
+document.getElementById('inputForm').classList.add('hidden');
+document.getElementById('resultsSection').classList.remove('hidden');
+document.getElementById('resetBtn').style.display = 'block';
+
+// Set grade
+const gradeCard = document.getElementById('gradeCard');
+gradeCard.className = 'grade-card ' + results.gradeClass;
+document.getElementById('gradeLetter').textContent = results.grade;
+document.getElementById('gradeScore').textContent = results.efficiencyScore + '%';
+
+// Set metrics
+const metricsGrid = document.getElementById('metricsGrid');
+metricsGrid.innerHTML = `
+<div class="metric-card">
+<div class="metric-header">💵 Monthly Revenue</div>
+<div class="metric-value">${formatCurrency(results.monthlyRevenue)}</div>
+</div>
+<div class="metric-card">
+<div class="metric-header">🚚 Logistics Cost</div>
+<div class="metric-value">${results.logisticsCostPercentage}%</div>
+<div class="metric-subtitle">${formatCurrency(results.totalLogisticsCost)}</div>
+</div>
+<div class="metric-card">
+<div class="metric-header">⏱️ Orders Fulfilled</div>
+<div class="metric-value">${results.ordersFulfilledOnTime}</div>
+<div class="metric-subtitle">On-time deliveries/month</div>
+</div>
+<div class="metric-card">
+<div class="metric-header">📈 Potential Gains</div>
+<div class="metric-value" style="color: #16a34a;">${formatCurrency(results.potentialMonthlyGains)}</div>
+<div class="metric-subtitle">Per month</div>
+</div>
+`;
+
+// Set annual amount
+document.getElementById('annualAmount').textContent = formatCurrency(results.annualizedGains);
+
+// Set recommendations
+const recsContainer = document.getElementById('recommendationsContainer');
+if (results.recommendations.length > 0) {
+recsContainer.innerHTML = results.recommendations.map(rec => `
+<div class="recommendation">
+<div class="rec-header">
+<div class="rec-title">${rec.title}</div>
+<span class="impact-badge impact-${rec.impact.toLowerCase()}">${rec.impact} Impact</span>
+</div>
+<div class="rec-description">${rec.description}</div>
+${rec.savings > 0 ? `<div class="rec-savings">Potential Monthly Savings: ${formatCurrency(rec.savings)}</div>` : ''}
+</div>
+`).join('');
+} else {
+recsContainer.innerHTML = `
+<div class="excellent-message">
+Excellent! Your supply chain is operating at optimal efficiency. Continue monitoring these metrics.
+</div>
+`;
+}
+
+// Scroll to results
+window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+function resetCalculator() {
+// Clear all inputs
+document.querySelectorAll('input').forEach(input => input.value = '');
+
+// Show input form, hide results
+document.getElementById('inputForm').classList.remove('hidden');
+document.getElementById('resultsSection').classList.add('hidden');
+document.getElementById('resetBtn').style.display = 'none';
+
+// Scroll to top
+window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+</script>
+```
+
+</body>
+</html>
